@@ -51,6 +51,12 @@ class Coord(NamedTuple):
         msg = "Only Coords or integers can be used as multiplicators."
         raise TypeError(msg)
 
+    def __floordiv__(self, other: object) -> Coord:
+        if isinstance(other, int):
+            return Coord(self.row // other, self.col // other)
+        msg = "Only integers can be used with floor division."
+        raise TypeError(msg)
+
     def get_neighbors(self) -> list[Coord]:
         """Get all neighboring coords to coordinate.
 
